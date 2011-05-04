@@ -1,24 +1,6 @@
-The `crossroads` object contain these public methods/properties:  
 
-```js
-crossroads.addRoute(pattern:String, callback:(Function|null), priority:(Number|null));
-crossroads.removeRoute(myRoute:Route); //detroy route
-crossroads.removeAllRoutes();
-crossroads.parse(request:String); //parse string trying to find a route that matches it
-crossroads.getNumRoutes();
-crossroads.bypassed; //{Signal} : dispatched when can't find a route that match request
-```
+Read the [documentation](http://millermedeiros.github.com/crossroads.js/) for a detailed explanation of available methods and features.
 
-`crossrodas.addRoute()` returns a `Route` object which contains these public methods/properties:
-
-```js
-myRoute.match(request); //return boolean
-myRoute.dispose(); //remove route from `crossroads` and destroy it
-myRoute.matched; //{Signal} : dispatched when request match route
-myRoute.rules; //{Object|undefined} : validation rules for route params
-```
-
-## Examples ##
 
 ### simple usage ###
 
