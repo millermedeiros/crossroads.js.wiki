@@ -231,7 +231,7 @@ crossroads.parse('asd/456'); //match
 
 
 
-### Execute an action every time crossroas matches any route ###
+### Execute an action every time crossroads matches any route ###
 
 Useful for tracking, debugging and any other action that may need to happen every time the app changes the current route.
 
@@ -242,7 +242,7 @@ crossroads.routed.add(console.log, console);
 
 
 
-### Execute an action every time crossroas can't match any route ###
+### Execute an action every time crossroads can't match any route ###
 
 Useful for tracking, debugging or handling errors.
 
