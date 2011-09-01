@@ -194,7 +194,80 @@ myRoute.dispose(); //remove route from crossroads and also remove all listeners 
 
 
 
+### Create a new Router instance ###
+
+You can create multiple Routers if needed. The new instance will work exactly like the `crossroads` object and it is totally independent.
+
+```js
+   var sectionRouter = crossroads.create();
+   sectionRouter.addRoute('/foo');
+   console.log( sectionRouter.getNumRoutes() ); // 1
+```
+
+
+
+### Validate RegExp route capturing groups ###
+
+You can also validate each capturing group (the same way you do with the normal segments):
+
+```js
+var awesomeRoute = crossroads.addRoute(/^(\w+)\/(\w+)$/, function(a, b){
+  console.log(a +' - '+ b);
+});
+awesomeRoute.rules = {
+  //keys match index of capturing groups
+  '0' : ['asd', 'qwe', 'zxc'];
+  '1' : function(val, request, values){
+    if(values[0] == 'asd' && val == '123'){
+      return false
+    } else {
+      return true;
+    }
+  }
+};
+crossroads.parse('asd/123'); //wont match
+crossroads.parse('asd/456'); //match
+```
+
+
+
+### Execute an action every time crossroas matches any route ###
+
+Useful for tracking, debugging and any other action that may need to happen every time the app changes the current route.
+
+```js
+//log all routes
+crossroads.routed.add(console.log, console);
+```
+
+
+
+### Execute an action every time crossroas can't match any route ###
+
+Useful for tracking, debugging or handling errors.
+
+```js
+//log all requests that were bypassed
+crossroads.bypassed.add(console.log, console);
+```
+
+
+
+### Set Route priority ###
+
+Routes with higher priority will be tested before. Routes are tested by order of creation if priority is omitted.
+The default priority is `0`.
+
+```js
+crossroads.addRoute('/lorem');
+crossroads.addRoute('/{foo}', null, 5);
+crossroads.addRoute('/{bar}');
+crossroads.parse('/lorem'); //will match second route since it has higher priority
+```
+
+
+
 ## More Examples ##
 
-For more examples check the [unit tests](https://github.com/millermedeiros/crossroads.js/tree/master/dev/tests/), 
-there are many cases that aren't covered by this file.
+For more examples check the [unit tests](https://github.com/millermedeiros/crossroads.js/tree/master/dev/tests/).
+
