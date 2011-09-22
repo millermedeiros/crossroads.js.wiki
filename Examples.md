@@ -266,6 +266,18 @@ crossroads.parse('/lorem'); //will match second route since it has higher priori
 ```
 
 
+## Chaining ##
+
+Some people loves chaining... if that's your thing, crossroads API can be chained till a certain extent, use it with care, code may become harder to read:
+
+```js
+crossroads
+    .addRoute('{section}', loadSection)
+    .rules = {
+        section : ['home', 'login', 'contact']
+    };
+```
+
 
 ## More Examples ##
 
