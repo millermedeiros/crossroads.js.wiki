@@ -152,6 +152,25 @@ newsRoute.rules = {
 crossroads.parse('/news/2011-08-32/123'); //will log "editorial - 123"
 ```
 
+If you are using crossroads to route nodejs requests you can use the `normalizeFn` to pass `request` and `response` objects to your route handlers:
+
+```js
+var http = require('http'),
+    url = require('url'),
+    crossroads = require('crossroads');
+
+http.createServer(function (req, res) {
+
+  crossroads.normalizeFn = function(str, vals){
+    // handlers will receive request as 1st param, response as 2n and an object will all captured
+    // parameters as 3rd argument.
+    return [req, res, vals];
+  };
+
+  crossroads.parse( url.parse(req.url).pathname );
+
+}).listen(1337, "127.0.0.1");
+```
 
 
 ### Typecast parameters ##
