@@ -160,15 +160,12 @@ var http = require('http'),
     crossroads = require('crossroads');
 
 http.createServer(function (req, res) {
-
   crossroads.normalizeFn = function(str, vals){
-    // handlers will receive request as 1st param, response as 2n and an object will all captured
+    // handlers will receive request as 1st param, response as 2n and an object with all captured
     // parameters as 3rd argument.
     return [req, res, vals];
   };
-
   crossroads.parse( url.parse(req.url).pathname );
-
 }).listen(1337, "127.0.0.1");
 ```
 
