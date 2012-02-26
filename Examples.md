@@ -169,6 +169,8 @@ http.createServer(function (req, res) {
 }).listen(1337, "127.0.0.1");
 ```
 
+For a more detailed Node.js example that shows how to pass the `request` and `response` objects to the `bypassed` and `routed` handlers, check [issue #44](https://github.com/millermedeiros/crossroads.js/issues/44)
+
 
 ### Typecast parameters ##
 
