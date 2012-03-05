@@ -28,6 +28,23 @@ crossroads.parse('/news/45/2011-09-31'); //match route passing "45" and "2011-09
 ```
 
 
+### Rest segments (v0.8.0+) ###
+
+Rest segments are useful in cases where you might want to match an arbitrary
+number of segments.
+
+```js
+// {section*} will match multiple segments
+crossroads.addRoute('/news/{section*}/{id}', function(section, id){
+  console.log(section +' - '+ id);
+});
+//match route and pass "lorem" and "123"
+crossroads.parse('/news/lorem/123');
+//match route passing "lorem/ipsum/dolor" and "45"
+crossroads.parse('/news/lorem/ipsum/dolor/45'); 
+```
+
+
 
 ### RegExp route ###
 
@@ -152,7 +169,13 @@ newsRoute.rules = {
 crossroads.parse('/news/2011-08-32/123'); //will log "editorial - 123"
 ```
 
-If you are using crossroads to route nodejs requests you can use the `normalizeFn` to pass `request` and `response` objects to your route handlers:
+
+### Default arguments (v0.8.0+)
+
+If you are using crossroads to route nodejs requests you can use the
+`crossroads.parse()` second argument to specify the default arguments passed to
+all handlers. Very useful in case you need to access the request and response
+objects.
 
 ```js
 var http = require('http'),
@@ -160,16 +183,10 @@ var http = require('http'),
     crossroads = require('crossroads');
 
 http.createServer(function (req, res) {
-  crossroads.normalizeFn = function(str, vals){
-    // handlers will receive request as 1st param, response as 2n and an object with all captured
-    // parameters as 3rd argument.
-    return [req, res, vals];
-  };
-  crossroads.parse( url.parse(req.url).pathname );
+  //pass request and response as first arguments to all signals
+  crossroads.parse( url.parse(req.url).pathname, [req, res] );
 }).listen(1337, "127.0.0.1");
 ```
-
-For a more detailed Node.js example that shows how to pass the `request` and `response` objects to the `bypassed` and `routed` handlers, check [issue #44](https://github.com/millermedeiros/crossroads.js/issues/44)
 
 
 ### Typecast parameters ##
@@ -271,6 +288,20 @@ crossroads.bypassed.add(console.log, console);
 
 
 
+### Execute an action when changing from current route to next one (v0.8.0+) ###
+
+Useful for cases where you might need to trigger an action in between changes
+and that should only happen in a few cases.
+
+```js
+var route1 = crossroads.addRoute('/foo/{bar}');
+// will be triggered when current route is `route1` and crossroads is about to
+// match another route
+route1.switched.add(console.log, console);
+```
+
+
+
 ### Set Route priority ###
 
 Routes with higher priority will be tested before. Routes are tested by order of creation if priority is omitted.
@@ -300,4 +331,3 @@ crossroads
 ## More Examples ##
 
 For more examples check the [unit tests](https://github.com/millermedeiros/crossroads.js/tree/master/dev/tests/).
-
