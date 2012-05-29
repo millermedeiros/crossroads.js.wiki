@@ -45,6 +45,18 @@ crossroads.parse('/news/lorem/ipsum/dolor/45');
 ```
 
 
+### Decode Query String (v0.9.0+) ###
+
+If a capturing group starts with `?` it will be decoded into an object.
+
+```js
+crossroads.addRoute('foo.php{?query}', function(query){
+  console.log(query.lorem +' - '+ query.dolor);
+});
+// match route passing {lorem:"ipsum", dolor:"amet"}
+crossroads.parse('foo.php?lorem=ipsum&dolor=amet');
+```
+
 
 ### RegExp route ###
 
