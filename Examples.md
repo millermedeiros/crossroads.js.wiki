@@ -232,6 +232,16 @@ console.log( myRoute.match('/foo/bar') ); //true
 
 
 
+### Create a string that matches the route (v0.9.0+) ###
+
+```js
+var myRoute = crossroads.addRoute('foo/{id}/:slug:');
+myRoute.interpolate({id: 123, slug: 'something'}); // "foo/123/something"
+myRoute.interpolate({id: 456}); // "foo/456"
+```
+
+
+
 ### Dispose route ###
 
 ```js
