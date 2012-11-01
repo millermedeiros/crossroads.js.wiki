@@ -261,9 +261,10 @@ You can create multiple Routers if needed. The new instance will work exactly li
    console.log( sectionRouter.getNumRoutes() ); // 1
 ```
 
-#### Piping multiple routers ####
 
-It's often a better practice to use multiple routers than greedy routes, so after v0.11.0 you can also pipe/chain multiple routers.
+### Piping multiple routers (v0.11.0+) ###
+
+It's often a better practice to use multiple routers than greedy routes (more granular control and split responsibility), so after v0.11.0 you can also pipe/chain multiple routers.
 
 ```js
 var sectionRouter = crossroads.create();
