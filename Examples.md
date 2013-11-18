@@ -366,6 +366,75 @@ crossroads
 ```
 
 
+### Using with History.js ###
+
+crossroads.js can be used with Hasher.js, but also with [History.js](https://github.com/browserstate/history.js/). You'll need signals.js, crossroads.js, history.js, a history.js adapter (on their site). Example is in Coffeescript.
+
+```coffeescript
+  # ### Routes
+
+  # Route for some view that takes params
+  crossroads
+    .addRoute('{?query}', (query) ->
+      console.log(query)
+    )
+  # Route for an admin section
+  crossroads
+    .addRoute('/admin', ->
+      console.log("admin section")
+    )
+
+  # Process the landing route
+  crossroads.parse(document.location.pathname + document.location.search)
+
+  # log all requests that were bypassed / not matched
+  crossroads.bypassed.add(console.log, console);
+
+
+  # ### History management
+
+  History = window.History
+  if History.enabled
+    State = History.getState()
+    
+    # set initial state to first page that was loaded
+    History.pushState
+      urlPath: window.location.pathname
+    , $("title").text(), State.urlPath
+  else
+    return false
+
+  loadAjaxContent = (target, urlBase, selector) ->
+    $(target).load urlBase + " " + selector
+
+  updateContent = (State) ->
+    selector = "#" + State.data.urlPath.substring(1)
+    if $(selector).length #content is already in #hidden_content
+      $("#content").children().appendTo "#hidden_content"
+      $(selector).appendTo "#content"
+    else
+      $("#content").children().clone().appendTo "#hidden_content"
+      loadAjaxContent "#content", State.url, selector
+
+  
+  # Content update and back/forward button handler
+  History.Adapter.bind window, "statechange", ->
+    crossroads.parse(document.location.pathname + document.location.search)
+
+  
+  # navigation link handler
+  $("body").on "click", "a", (e) ->
+    urlPath = $(this).attr("href")
+    if _(urlPath).startsWith('#')   # probably some js function we don't want to mess with
+      return true
+    e.preventDefault()
+    title = $(this).text()
+    History.pushState
+      urlPath: urlPath
+    , title, urlPath
+```
+
+
 ## More Examples ##
 
 For more examples check the [unit tests](https://github.com/millermedeiros/crossroads.js/tree/master/dev/tests/).
