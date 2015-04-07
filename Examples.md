@@ -95,7 +95,7 @@ specialNews.matched.add(function(id){
   console.log(id);
 });
 specialNews.rules = {
-  id : /[0-9]+/ //match only numeric ids
+  id : /^[0-9]+$/ //match only numeric ids
 };
 crossroads.parse('/news/asd'); //won't match since ID isn't numeric
 crossroads.parse('/news/5'); //will match `specialNews` and pass "5" as param to all listeners
