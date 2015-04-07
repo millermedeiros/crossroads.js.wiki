@@ -99,6 +99,7 @@ specialNews.rules = {
 };
 crossroads.parse('/news/asd'); //won't match since ID isn't numeric
 crossroads.parse('/news/5'); //will match `specialNews` and pass "5" as param to all listeners
+crossroads.parse('/news/5asd'); //won't match since ID isn't numeric
 ```
 
 
@@ -120,6 +121,7 @@ specialNews.rules = {
 };
 crossroads.parse('/news/world/asd'); //will match
 crossroads.parse('/news/bar/5'); //won't match
+
 ```
 
 
